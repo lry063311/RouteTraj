@@ -1,0 +1,38 @@
+{
+  "policy": {
+    "version": "city_native_observation_labels_v3",
+    "matcher": {
+      "n_observations": 64,
+      "candidates": 6,
+      "radius_m": 50.0,
+      "sigma_m": 20.0,
+      "beta_m": 50.0,
+      "max_visited": 20000,
+      "max_skip": 2,
+      "skip_penalty": 10.0
+    },
+    "whole_trajectory": {
+      "native_fraction_within50_min": 0.9,
+      "native_median_distance_max_m": 15.0,
+      "directed_match_required": true,
+      "route_length_ratio_max": 3.0,
+      "route_length_slack_m": 100.0
+    },
+    "point_mask": {
+      "distance_max_m": 50.0,
+      "tangent_residual_max_m": 1.0,
+      "imposed_endpoints_excluded": true,
+      "near_route_endpoints_excluded_m": 5.0
+    },
+    "usable_supervision": {
+      "min_fraction_of198": 0.5,
+      "min_points_in_each_temporal_quarter": 4
+    },
+    "targets": "original GPS linearly resampled in observation time to200 points; no map snapping",
+    "original_source_coverage": "assessed against original observations, not synthetic interpolation chords",
+    "common_model_policy": "identical accepted IDs, coordinate targets and reliable-point masks for all compared generators",
+    "test_policy": "OD-only planned conditions; unchanged20m off-road threshold and original metric definitions; no test-driven rule selection"
+  },
+  "sha256": "68c8adb52091d94ace783841d318affa8049d16169385ffc0ac00f4cc68f2c26",
+  "development_scope": "training only; frozen before fresh confirmation IDs"
+}

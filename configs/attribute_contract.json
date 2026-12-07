@@ -1,0 +1,13 @@
+{
+  "legacy_heads_columns": ["departure_5min_bin", "departure_minute", "actual_duration_min", "actual_length_km", "actual_mean_speed_kmh", "actual_minutes_per_km"],
+  "legacy_heads_modified": false,
+  "main_condition_proposal": ["origin_lon_normalized", "origin_lat_normalized", "destination_lon_normalized", "destination_lat_normalized", "departure_sin", "departure_cos"],
+  "legacy_columns_allowed_as_condition": [0, 1],
+  "legacy_columns_forbidden_as_main_inference_condition": [2, 3, 4, 5],
+  "training_labels_are_not_inference_conditions": true,
+  "duration_as_auxiliary_label": "possible only if separately audited; must be predicted or sampled at inference rather than copied from test",
+  "current_physical_time_status": "200 points are index-resampled; point spacing is not verified fixed seconds. Do not claim physical speed/acceleration realism without trustworthy timing reconstruction.",
+  "normalization_status": "legacy copied statistics have not passed train-only provenance audit; S3 must rebuild or transparently justify",
+  "OD_status": "explicitly given task conditions; endpoint accuracy alone is not a learned novelty",
+  "schema_enforcement": "S3/S4 must reject incompatible columns instead of silently truncate/pad WideAndDeep inputs"
+}

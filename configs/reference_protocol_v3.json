@@ -1,0 +1,76 @@
+{
+  "version": "S2-3",
+  "decision": "matched_route_training_and_independent_OD_main_evaluation",
+  "train": {
+    "reference_source": "OSM matching of training trajectories",
+    "targets_may_supply_matching_waypoints": true
+  },
+  "validation": {
+    "main": "OD and OSM planner only",
+    "controlled": "matched validation route, explicitly privileged condition",
+    "matching_is_not_a_main_condition": true
+  },
+  "test": {
+    "main": "OD and OSM planner only",
+    "controlled": "matched route allowed only in an isolated declared condition after development freezes",
+    "current_stage_reads_target_intermediates": false
+  },
+  "allowed_main_inputs": [
+    "origin",
+    "destination",
+    "departure_time_if_verified",
+    "public_OSM",
+    "predeclared_output_length"
+  ],
+  "forbidden_main_inputs": [
+    "target_intermediate_points",
+    "actual_route_length",
+    "actual_duration",
+    "actual_mean_speed",
+    "actual_minutes_per_km",
+    "candidate_selection_by_similarity_to_target"
+  ],
+  "point_representation": {
+    "target": "normalized_route_arclength_and_signed_normal_offset",
+    "route_occurrence": "ordered, must disambiguate loops",
+    "invalid_projection": "explicit mask and reason, never silently repair or clip target",
+    "two_dimensional_reconstruction": "must measure tangential remainder at segment endpoints and corners"
+  },
+  "distance_frames": {
+    "Porto": "EPSG:32629 for matching and projection",
+    "main_legacy_diagnostic": "legacy global metric frame only to reproduce original decoder box analysis"
+  },
+  "bounds": {
+    "normal_2m_or_8m": "hypotheses to audit, not fixed validated physical limits",
+    "tangent_8m": "to be replaced by learnable along-route progress design after label audit"
+  },
+  "failure_policy": "all requested IDs remain in reports; never fall back to legacy roads.npy or select a better-matching independent route using targets",
+  "topology_scope": "directed connectivity and occurrence order; existing public maps do not apply turn restrictions",
+  "baselines": [
+    "uniform_arclength_reference_only",
+    "uniform_arclength_with_training_calibrated_observation_noise",
+    "training_estimated_progress_distribution_baseline"
+  ],
+  "development_gate": "masked matched-route engineering labels ready; S3 information boundary and S4 u/d decoder integration required before training",
+  "acceptance": "hypotheses require empirical validation; 90 percent route compliance alone is insufficient because deterministic interpolation may already satisfy it",
+  "label_release": {
+    "run": "s2b_robust_full_v2",
+    "status": "MASKED_PILOT_LABELS_TECHNICALLY_READY",
+    "selected_train": 493,
+    "selected_known_route_val": 134,
+    "main_OD_evaluation_cannot_filter_by_target_geometry": true
+  },
+  "geometry": {
+    "map_only_corner_trim_m": 0.5,
+    "max_map_Hausdorff_m": 0.5,
+    "canonical_vertex_frame": "outgoing internal / incoming final",
+    "save_full_processed_routes": true
+  },
+  "observation_discrepancy": {
+    "fit_split": "train only",
+    "hard_normal_clip": null,
+    "identified_GPS_noise": false,
+    "blocks_points": 16,
+    "never_add_twice_to_observed_d": true
+  }
+}

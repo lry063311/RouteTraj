@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-16",
+  "source": "explicit author instruction: final paper tables must use test results consistently with the main table",
+  "status": "REQUIRED_FOR_FINAL_MANUSCRIPT",
+  "all_final_paper_result_tables_split": "test",
+  "validation_role": "training monitoring, model/configuration selection and archived development records",
+  "existing_validation_values_may_be_relabelled_as_test": false,
+  "test_driven_retuning": false,
+  "training_refit_for_this_transition": false,
+  "test_population": "the immutable sample_ids.npy and conditions.npz of evaluations/frozen_test_v1",
+  "quality_protocol": "the existing train-fitted porto_main_v1 protocol, without test-set refitting",
+  "repeated_quality_value_rule": "For identical model/checkpoint/cohort/protocol/generation seed/sampler/decoder/condition settings, every table and figure must reference one canonical evaluated result rather than independently typed numbers",
+  "join_keys": [
+    "checkpoint_sha256",
+    "cohort_file_sha256",
+    "protocol_sha256",
+    "seed",
+    "sampler_steps",
+    "condition_source",
+    "decoder_configuration",
+    "precision"
+  ],
+  "default_full_model_quality_source": "evaluations/frozen_test_v1/anchor/metrics.json",
+  "test_reevaluation_scope": [
+    "main methods",
+    "reference-only controls",
+    "core ablations",
+    "reference-source controlled comparison",
+    "sampling schedules",
+    "frozen parameter grids",
+    "reference recovery",
+    "simulation readiness",
+    "distribution plots"
+  ],
+  "weights_and_parameter_grids": "retain previously fixed checkpoints and predeclared settings; reevaluate inference/scoring without new hyperparameter selection",
+  "request_level_timing": {
+    "split": "test",
+    "request_selection": "fixed first64 requests of the frozen main test cohort; record IDs and parent cohort hash",
+    "batch_size": 1,
+    "repeats": 3,
+    "scope": "given OD to CPU coordinates, including planning, online encoding, sampling and decoding",
+    "may_be_numerically_substituted_for_batch32_generation_time": false,
+    "downloaded_request_timing_v1_status": "validation engineering result; archive and repeat on frozen test requests before final reporting",
+    "final_test_measurements": "Completed and inserted: test_followups_v1/request_timing"
+  },
+  "main_test_package_scope": "current package evaluates main methods and reference-only controls; it does not yet execute every controlled, ablation, parameter or downstream study",
+  "manuscript_update_gate": "Author instructed direct insertion on2026-11-16: use completed test results and canonical repeated metrics to update tables and associated prose without asking for table-by-table reconfirmation; do not insert pending outcomes or validation values, and do not add result placeholders",
+  "additional_test_package": "revision_v1/deliverables/porto_test_followups_v1.zip",
+  "routine_result_review": "Focus on common test requests, matching evaluation settings and consistent reuse of repeated table metrics; do not expand routine checks unnecessarily",
+  "additional_test_package_status": "22 tasks complete and integrated; SUMO local test complete and integrated"
+}

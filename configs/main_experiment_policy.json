@@ -1,0 +1,361 @@
+{
+  "date": "2026-11-07",
+  "scope": "AnchorTraj revised main model",
+  "final_evaluation_policy": "revision_v1/configs/final_evaluation_policy.json",
+  "source": "explicit user instruction",
+  "training": {
+    "timestep_sampling": "iid_uniform_integer_0_to_499",
+    "prediction_target": "x0",
+    "fixed_t499_retraining": false
+  },
+  "main_inference": {
+    "nfe": 1,
+    "start_timestep": 499
+  },
+  "supplementary_sampling_comparison": {
+    "stage": "later experiments",
+    "same_full_t_checkpoint": true,
+    "nfe_candidates": [
+      1,
+      5,
+      10,
+      20,
+      50
+    ],
+    "same_conditions_and_initial_noise": true
+  },
+  "experiments": {
+    "P1": "cancelled_by_author_no_retraining",
+    "P2": "main_full_t_training_x0_one_step",
+    "P3": "later_same_checkpoint_one_vs_multi_step",
+    "P4": "retained_direct_regression",
+    "P5": "retained_native_ControlTraj",
+    "P6": "retained_route_source_generalization",
+    "P7": "retained_reference_baselines"
+  },
+  "old_results_preserved": true,
+  "launch_new_training_now": false,
+  "updated": "2026-11-08",
+  "coarse_representation": {
+    "points": 64,
+    "keep_for_next_pilot": true,
+    "audit": "C:\\硕士\\AnchorTraj\\revision_v1\\reports\\representation_audit_v1\\audit.json",
+    "known_route_val_roundtrip_GPS_mean_m": 5.010650469003653,
+    "known_route_val_fitted_GPS_mean_m": 4.530192089957052
+  },
+  "ControlTraj": {
+    "generator_retraining_required": true,
+    "prediction_target": "native epsilon",
+    "road_MAE_retraining": false,
+    "road_MAE_frozen": true,
+    "road_MAE_weight": "C:\\硕士\\AnchorTraj\\revision_v1\\models\\controltraj_mae_reuse_v1\\road_encoder.pt",
+    "road_MAE_sha256": "916f9efdf4b3cccd4c2fa766d0b1941056c6fb9451bbd49262a20be89eba66aa",
+    "strict_load_and_OSM_forward_verified": true
+  },
+  "shared_road_MAE": {
+    "both_models": true,
+    "frozen": true,
+    "retraining": false,
+    "sha256": "916f9efdf4b3cccd4c2fa766d0b1941056c6fb9451bbd49262a20be89eba66aa",
+    "weight": "revision_v1/server/porto_v1/weights/shared_road_mae.pt"
+  },
+  "single_gpu_batch": {
+    "batch_size": 256,
+    "gradient_accumulation_steps": 4,
+    "effective_batch_size": 1024,
+    "source": "explicit author instruction",
+    "automatic_downscaling": false,
+    "server_memory_verified": true,
+    "verification_GPU": "RTX4090;10updates per generator, FP32"
+  },
+  "server_bundle": "revision_v1/server/porto_v1",
+  "production_server_training_started": true,
+  "checkpoint_retention": {
+    "policy": "latest_only",
+    "file": "checkpoint.pt",
+    "overwrite_every_optimizer_updates": 100,
+    "also_save_at_end": true,
+    "save_best_weights": false,
+    "retain_optimizer_EMA_RNG": true,
+    "source": "explicit author instruction 2026-11-08"
+  },
+  "learning_rate_decision": "No change: Anchor milestones30/60/90 gamma0.2; Control constant; historical runtime LR not inferred from current config",
+  "plan_version": "2.1",
+  "journal_selection": "KBS explicitly confirmed by author2026-11-11. Elsevier latex workspace prepared; remaining evidence and configuration checks still required.",
+  "execution_order": [
+    "Porto_data_and_two_generator_training",
+    "Porto_main_table_four_baselines_retrain_200points_seed42",
+    "Porto_ablations_and_key_supplementary_experiments",
+    "journal_decision_and_configuration_freeze",
+    "Beijing_and_SanFrancisco_training_and_evaluation",
+    "literature_and_full_manuscript_revision",
+    "reviewer_closure_and_manuscript_QA",
+    "journal_format_and_submission_package",
+    "author_final_review_submission_and_archive"
+  ],
+  "other_baselines": {
+    "author_confirmed_no_reference_road_condition": true,
+    "reuse_existing_weights": false,
+    "retraining_planned": true,
+    "reevaluate_new_metrics": true,
+    "rerun_inference_only_if_needed": true,
+    "declare_native_condition_budget": true,
+    "reference_adherence_if_no_input_reference": "N/A or separate conditional table",
+    "models": [
+      "VAE",
+      "TrajGAN_CNN_reproduction",
+      "DiffTraj",
+      "Traj-Transformer"
+    ],
+    "reason": "Author chose retraining on 2026-11-11: HDM128 checkpoint split/preprocessing mismatch",
+    "fixed_epochs": {
+      "vae": 200,
+      "trajgan": 200
+    },
+    "early_stop_models": [
+      "difftraj",
+      "traj_transformer"
+    ],
+    "training_cap": 200,
+    "checkpoint_policy": "latest only",
+    "launch_new_training_now": "package prepared; user launches server queue",
+    "VAE_TrajGAN_source": "Author constructed CNN baselines following ControlTraj baseline descriptions, confirmed2026-11-11"
+  },
+  "ablation_full_group_reuse_main_weight": true,
+  "additional_city_training_before_journal_decision": false,
+  "Porto_pre_journal_experiments": {
+    "core": [
+      "A1_fusion_factorial",
+      "A2_anchor_representation",
+      "A3_same_checkpoint_one_multi_step",
+      "A4_topology_diversity",
+      "A5_end_to_end_efficiency",
+      "A6_reference_source_and_interpolation",
+      "A7_valid_downstream_and_stability",
+      "A9_direct_conditional_regression",
+      "A8_parameter_analysis_PA1_PA3_PA4"
+    ],
+    "targeted": [
+      "additional_loss_weight_sensitivity_only_if_used"
+    ],
+    "fusion_new_training_variants": 2,
+    "full_fusion_group_reuses_S5": true
+  },
+  "reviewer_checklist": "revision_v1/manifest/reviewer_experiment_checklist.csv",
+  "parameter_analysis_plan": "revision_v1/manifest/parameter_analysis_plan.csv",
+  "all_reviewer_comments_count": 18,
+  "manuscript_submission_checklist": "revision_v1/manifest/manuscript_submission_checklist.csv",
+  "revision_endpoint": "successful submission and archived receipt; final author review and explicit submission instruction required",
+  "manuscript_stages": {
+    "S10": "literature update and complete manuscript revision",
+    "S11": "18 reviewer issues closure and full manuscript verification",
+    "S12": "journal formatting and submission package",
+    "S13": "author final review, submission and archive"
+  },
+  "active_code_root": "revision_v1/server/porto_v1",
+  "active_launcher": "porto_diskaware_start.py --run --with-cache --defer-main",
+  "legacy_source_retention_required": false,
+  "legacy_source_cleanup_authorized_by_author": "2026-11-09; remove only after dependency audit; preserve required data, baseline weights and source provenance",
+  "legacy_source_cleanup_completed": "2026-11-09 local only; superseded source copies and tmp recycled; historical results/weights retained",
+  "legacy_result_root": "revision_v1/legacy_results",
+  "formal_training_status": "Both Porto generators complete and checkpoint identities verified: Anchor160.027epochs74500updates,Control200.002epochs93110updates.",
+  "Porto_Anchor_epoch_cap": {
+    "date": "2026-11-10",
+    "author_requested_epochs": 160,
+    "initial_epochs": 200,
+    "target_complete_checkpoint_update": 74500,
+    "expected_actual_epoch": 160.02718582645122,
+    "Control_epochs_unchanged": 200,
+    "scope": "current Porto formal Anchor run only",
+    "method": "watch existing atomic checkpoints; stop validated RAM Anchor chain at target; preserve latest checkpoint; write author-budget completion record and start Control chain",
+    "server_watcher_started": true,
+    "completion_confirmed": true,
+    "actual_epochs": 160.02718582645122,
+    "actual_updates": 74500
+  },
+  "Porto_Control_early_stop": {
+    "enabled_by_author": true,
+    "date": "2026-11-10",
+    "scope": "current Porto Control formal run",
+    "min_epochs": 50,
+    "window_epochs": 10,
+    "check_every_epochs": 5,
+    "min_improvement_percent": 0.1,
+    "consecutive_checks": 3,
+    "max_epochs": 200,
+    "criterion": "fixed512 known-route EMA noise-MSE validation",
+    "retain_weights": "latest complete checkpoint; no best-weight rollback",
+    "monitor_entry": "control_early_stop.py",
+    "server_monitor_started": true,
+    "script_sha256": "2cd08abd73c57b3005085270dca5a21b12e9331b56a3fd0d8c13d101c59a5585",
+    "completion_confirmed": true,
+    "early_stop_triggered": false,
+    "actual_epochs": 200.00176204430701,
+    "actual_updates": 93110
+  },
+  "target_journal": "Knowledge-Based Systems (KBS)",
+  "journal_decision": "docs/journal_decision.md",
+  "journal_alternative": "Engineering Applications of Artificial Intelligence (EAAI)",
+  "current_author_work_order": "2026-11-11: retain completed Anchor/Control; retrain four external baselines on common200-point seed42 protocol. VAE/GAN fixed200; Diff/Transformer plateau stop cap200. Then mechanism studies and planned ablations.",
+  "title_to_methods_checklist": "docs\\KBS_title_to_methods_revision_checklist.md",
+  "next_experiment_batches": "docs/Porto_next_experiment_batches.md",
+  "paper_table_roles": "revision_v1/manifest/paper_table_roles.json",
+  "main_paper_metric_columns": [
+    "model",
+    "input_budget",
+    "Density_Error_JSD",
+    "Length_Error_JSD",
+    "MDRS_m",
+    "OSM_Offroad_20m_pct",
+    "Directed_Trip_Diagnostic_Pass_pct",
+    "Inference_ms_per_traj",
+    "NFE"
+  ],
+  "reference_control_metric_columns": [
+    "model",
+    "Density_Error_JSD",
+    "Length_Error_JSD",
+    "Step_Distance_JSD",
+    "Turn_Angle_JSD",
+    "MDRS_m"
+  ],
+  "local_metrics_and_interpolation_controls_position": "Section4.4 reference-only study, not main ranking table",
+  "manuscript_revision_policy": {
+    "author_instruction_date": "2026-11-11",
+    "scope": [
+      "abstract",
+      "introduction",
+      "related work",
+      "methodology",
+      "references"
+    ],
+    "base": "latex/original_submission/main.tex and references.bib",
+    "mode": "paragraph-by-paragraph original-preserving revision; retain valid argument, author expression and supporting citations",
+    "mandatory_scientific_updates": "current route protocol, model representation, full-timestep objective and decoder; do not restore obsolete method claims",
+    "reference_audit": "revision_v1/reports/reference_preservation_20261111/reference_preservation_report.md",
+    "citation_changes": "record retain/adjust/relocate/add/remove with reason; no blanket replacement or automatic restore of every old citation",
+    "reviewer_named_additions": [
+      "TS-TrajGen",
+      "GTG",
+      "HOSER"
+    ],
+    "Back_to_Basics": "original reference, not a reviewer-new addition",
+    "current_rewritten_front": "retained as a comparison draft; do not use it to overwrite original author voice by default",
+    "status": "original-preserving first revision completed; author review",
+    "report": "C:\\硕士\\AnchorTraj\\revision_v1\\reports\\original_preserving_revision_20261111\\revision_report.md",
+    "front_cited_references": 36,
+    "all_original_bib_entries_retained": true,
+    "abstract_rule": "shared problems; no named competitors",
+    "introduction_paragraph_count": 4,
+    "conclusion_paragraph_count": 2,
+    "structure_update_report": "C:\\硕士\\AnchorTraj\\revision_v1\\reports\\front_structure_conclusion_20261111\\revision_report.md"
+  },
+  "paper_title": "AnchorTraj: Reference-Anchored Trajectory Generation via Two-Stage Decoding and One-Step Denoising",
+  "title_term_policy": {
+    "author_confirmed": "2026-11-11",
+    "main_framing": "reference-anchored trajectory generation",
+    "implementation_term": "route-relative progress and lateral displacement representation",
+    "two_stages": "coarse representation prediction; upsample representation then decode on full reference",
+    "one_step": "one denoiser evaluation; full-timestep training remains unchanged"
+  },
+  "mechanism_ablation_delivery": {
+    "date": "2026-11-12",
+    "bundle": "revision_v1/deliverables/porto_mechanism_ablation_v1.zip",
+    "mechanism_jobs": 19,
+    "ablation_variants": [
+      "no_cross",
+      "no_local",
+      "no_both",
+      "direct_regression"
+    ],
+    "ablation_optimizer_updates": 74500,
+    "new_formal_runs_started_by_agent": false,
+    "server_order": "finish four baselines; mechanisms; core ablations",
+    "local_checks": "engineering only, RTX2060 small batch; production256x4 pending",
+    "report": "C:\\硕士\\AnchorTraj\\revision_v1\\reports\\mechanism_ablation_delivery_20261112\\delivery_report.md"
+  },
+  "experiment_budget_revision_20261112": {
+    "author_cancelled": [
+      "lateral_target_scale_sensitivity",
+      "larger_validation_evaluation",
+      "additional_training_seed_runs"
+    ],
+    "development_evaluation_rows": 1024,
+    "retained": [
+      "coarse_K_32_64_128",
+      "existing_weight_sampling_seed_repeats",
+      "trajectory_level_confidence_intervals",
+      "valid_downstream",
+      "two_city_extension",
+      "frozen_final_test"
+    ],
+    "selected_ablation_variants": [
+      "direct_regression",
+      "no_cross",
+      "no_local"
+    ],
+    "parameter_new_training_variants": [
+      "K32",
+      "K128"
+    ],
+    "planned_new_porto_generator_training_configs": 5,
+    "additional_undefined_A2_training": "not automatically queued",
+    "cross_training_seed_stability_claim": false
+  },
+  "downstream_execution_20261112": {
+    "author_latest_choice": "run locally; server GPU remains occupied by current training",
+    "train_material_rows": 4096,
+    "validation_rows": 1024,
+    "generator_retraining": false,
+    "predictor_training": "real/anchor/control;2-layer LSTM;30 epochs;one seed42 each",
+    "local_reference_source": "OD-only public OSM planner on retained original-train IDs",
+    "metadata_needed": "frozen production normalization and8192 retained train pool IDs; small ZIP",
+    "local_entry": "revision_v1/analysis/run_downstream_local.py",
+    "CPU_existing_prediction_work": "route recovery, city density/shared zooms, fixed-ID microscopic cases",
+    "server_GPU_new_jobs": false
+  },
+  "parameter_analysis_revision_20261113": {
+    "training_queue_after": "Transformer fixed35 training AND automatic evaluation completes successfully",
+    "new_training": [
+      "K32",
+      "K128"
+    ],
+    "default_K64_reused": true,
+    "existing_NFE_study_complete": true,
+    "new_inference_only": [
+      {
+        "parameter": "decoder_reference_geometry_simplification_tolerance_m",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          10
+        ],
+        "score_reference": "unmodified original planned polyline and frozen OSM",
+        "fixed": "all predicted states and encoder conditions"
+      },
+      {
+        "parameter": "initial_noise_std_multiplier",
+        "values": [
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5
+        ],
+        "fixed": "weights, conditioning and paired Gaussian base draws",
+        "note": "not the cancelled lateral target scaling study"
+      }
+    ],
+    "development_cohort": "existing1024; diversity existing64 conditions/four generation seeds",
+    "new_training_seeds": false,
+    "larger_validation_run": false,
+    "queue_and_adapters_implemented": true,
+    "server_jobs_launched": true,
+    "delivery": "revision_v1/deliverables/porto_parameters_v1.zip",
+    "inference_sweeps_complete": true,
+    "report": "revision_v1/reports/parameter_inference_audit_20261114/report.md",
+    "K32_K128_results_received": false
+  }
+}

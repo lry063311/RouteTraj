@@ -1,0 +1,22 @@
+{
+  "model": "traj_transformer",
+  "epochs": 200,
+  "batch_size": 256,
+  "accumulation": 4,
+  "lr": 2e-05,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "precision": "auto",
+  "checkpoint_every": 100,
+  "validation_every_epochs": 5,
+  "validation_rows": 512,
+  "early_stop": {
+    "min_epochs": 50,
+    "window_epochs": 10,
+    "min_improvement_percent": 0.1,
+    "consecutive_checks": 3,
+    "enabled": true
+  },
+  "reliability_mask": true,
+  "latest_only": true
+}
